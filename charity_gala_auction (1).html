@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Golden Hearts — Silent Auction</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--bg:#0d1119;--panel:#151c27;--panel2:#1a2330;--line:#283343;--text:#f2f1ed;--muted:#98a4b5;--gold:#d8b46a;--gold2:#f0d39a;--green:#61c59a;--red:#f17c7c;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.shell{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{padding:26px 18px;border-right:1px solid var(--line);background:#101620;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;padding:0 8px 28px}.brandmark{height:42px;width:42px;border-radius:14px;background:linear-gradient(135deg,#f0d39a,#b88c43);display:grid;place-items:center;color:#1b1b1b;font-size:20px}.brandname{font:600 18px 'Playfair Display',serif}.brandname small{display:block;color:var(--muted);font:11px 'DM Sans';letter-spacing:1.5px;margin-top:2px}
+.navlabel{font-size:10px;letter-spacing:1.8px;color:#6d7989;padding:8px 12px 10px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{background:transparent;border:0;color:#aab5c4;text-align:left;padding:12px 13px;border-radius:12px;display:flex;gap:12px;align-items:center;font-size:14px}.nav button:hover,.nav button.active{background:#222d3b;color:var(--gold2)}.nav .icon{width:19px;text-align:center}.sidebar-bottom{margin-top:auto;border:1px solid var(--line);background:var(--panel);padding:14px;border-radius:15px}.sidebar-bottom strong{font-size:13px}.sidebar-bottom p{font-size:12px;color:var(--muted);line-height:1.5;margin:8px 0 12px}.progress{height:6px;border-radius:9px;background:#2b3544;overflow:hidden}.progress span{display:block;width:72%;height:100%;background:var(--gold)}
+main{padding:28px clamp(18px,4vw,46px) 48px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.eventtag{color:var(--gold);font-size:11px;letter-spacing:1.6px;text-transform:uppercase}.title{font:600 clamp(24px,3vw,34px) 'Playfair Display',serif;margin:6px 0}.sub{color:var(--muted);font-size:13px}.topright{display:flex;align-items:center;gap:12px}.iconbtn{width:40px;height:40px;border:1px solid var(--line);background:var(--panel);border-radius:12px;color:var(--text)}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#344052;color:var(--gold2);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.stat{background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:var(--radius)}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{color:var(--gold);font-size:18px}.stat-value{font-size:26px;font-weight:700;margin:14px 0 6px}.stat-note{font-size:11px;color:var(--green)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:26px 0 16px}.sectionhead h2{font:600 22px 'Playfair Display',serif;margin:0}.sectionhead p{font-size:12px;color:var(--muted);margin:6px 0 0}.goldbtn{border:0;border-radius:11px;background:var(--gold);color:#1a1a1a;font-weight:700;padding:11px 15px}.goldbtn:hover{background:var(--gold2)}.ghostbtn{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:10px 13px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.search{flex:1;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px 13px;color:var(--text)}.filter{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 13px;color:var(--text)}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.item{border:1px solid var(--line);border-radius:17px;background:var(--panel);overflow:hidden;transition:.2s}.item:hover{transform:translateY(-3px);border-color:#596779}.itemvisual{height:165px;display:grid;place-items:center;font-size:68px;position:relative;background:linear-gradient(135deg,#263342,#111821)}.itemvisual::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(216,180,106,.16),transparent 70%)}.badge{position:absolute;left:13px;top:13px;background:#18232e;border:1px solid #344254;color:var(--green);font-size:10px;text-transform:uppercase;letter-spacing:1px;padding:6px 9px;border-radius:99px;z-index:1}.itembody{padding:16px}.itembody h3{font:600 18px 'Playfair Display',serif;margin:0 0 6px}.itemdesc{font-size:12px;color:var(--muted);line-height:1.5;min-height:36px}.price-row{display:flex;justify-content:space-between;align-items:end;margin:16px 0}.price-label{color:var(--muted);font-size:11px}.price{font-weight:700;font-size:21px;color:var(--gold2)}.minbid{font-size:11px;color:var(--muted);text-align:right}.bidrow{display:flex;gap:8px}.bidrow input{min-width:0;flex:1;background:#101620;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text)}.bidrow button{padding:10px 13px;border-radius:10px;border:0;background:var(--gold);font-weight:700;color:#151515}.activity{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}.activity h2{font:600 20px 'Playfair Display',serif;margin:0 0 14px}.activitylist{display:flex;flex-direction:column;gap:10px}.activityrow{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #26313e;padding:10px 0;font-size:13px}.activityrow:last-child{border-bottom:0}.activityrow span{color:var(--muted)}.toast{position:fixed;right:22px;bottom:22px;background:#1b2a26;border:1px solid #315647;color:#b8f0d7;padding:14px 18px;border-radius:12px;box-shadow:0 12px 40px #0006;display:none;z-index:20}.modalback{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal{width:min(460px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.modal h2{font:600 23px 'Playfair Display',serif;margin:0 0 18px}.formfield{display:flex;flex-direction:column;gap:7px;margin:12px 0}.formfield label{font-size:12px;color:var(--muted)}.formfield input,.formfield select{background:#101620;border:1px solid var(--line);padding:11px;border-radius:10px;color:var(--text)}.modalactions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.empty{grid-column:1/-1;color:var(--muted);padding:36px;text-align:center;border:1px dashed var(--line);border-radius:16px}
+
+.teamgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 18px}.teamcard{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}.teaminitial{width:42px;height:42px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:#303d4d;color:var(--gold2);font-weight:700}.teamcard strong{display:block;font-size:12px;line-height:1.4}.teamcard small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.teamproject{padding:14px 16px;border:1px solid #5b4a2d;background:#211e18;border-radius:13px;display:flex;flex-direction:column;gap:5px}.teamproject span{font-size:10px;letter-spacing:1.5px;color:var(--gold)}.teamproject strong{font:600 16px 'Playfair Display',serif;color:var(--gold2)}.teamproject small{font-size:11px;color:var(--muted)}
+@media(max-width:750px){.teamgrid{grid-template-columns:1fr}}
+
+@media(max-width:1100px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:750px){.shell{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:15px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding-bottom:12px}.nav{flex-direction:row;overflow:auto}.navlabel,.sidebar-bottom{display:none}.nav button{white-space:nowrap;padding:10px}.topbar{align-items:flex-start}.items{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:14px}.stat-value{font-size:22px}main{padding-top:20px}.topright .avatar{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">✦</div><div class="brandname">Golden Hearts<small>GALA • AUCTION</small></div></div>
+  <div class="navlabel">EVENT CONSOLE</div>
+  <nav class="nav">
+    <button class="active" data-section="dashboard"><span class="icon">▦</span>Dashboard</button>
+    <button data-section="items"><span class="icon">◇</span>Auction Items</button>
+    <button data-section="activity"><span class="icon">↗</span>Bid Activity</button>
+    <button data-section="winners"><span class="icon">♕</span>Winners</button>
+    <button data-section="team"><span class="icon">♙</span>Project Team</button>
+  </nav>
+  <div class="sidebar-bottom"><strong>✨ Tonight's impact</strong><p>Every bid brings us closer to brighter futures. Thank you for being part of this evening.</p><div class="progress"><span></span></div></div>
+</aside>
+<main>
+  <header class="topbar"><div><div class="eventtag">Annual benefit • 2026</div><h1 class="title">Good evening, Guest</h1><div class="sub">Welcome to the Golden Hearts Charity Gala auction.</div></div><div class="topright"><button class="iconbtn" title="Notifications" onclick="toast('You’re all caught up!')">♧</button><div class="avatar">GH</div></div></header>
+  <section class="stats">
+    <div class="stat"><div class="stat-head">Funds raised <span class="stat-icon">✧</span></div><div class="stat-value" id="raised">₹1,24,500</div><div class="stat-note">↑ 18% from last year</div></div>
+    <div class="stat"><div class="stat-head">Active auction items <span class="stat-icon">◇</span></div><div class="stat-value" id="activeCount">6</div><div class="stat-note">Items available to bid</div></div>
+    <div class="stat"><div class="stat-head">Bids placed <span class="stat-icon">↗</span></div><div class="stat-value" id="bidCount">24</div><div class="stat-note">Thank you for participating</div></div>
+    <div class="stat"><div class="stat-head">Registered bidders <span class="stat-icon">♙</span></div><div class="stat-value">128</div><div class="stat-note">Guests making an impact</div></div>
+  </section>
+  <section id="auction">
+    <div class="sectionhead"><div><h2>Featured auction</h2><p>Discover unique experiences and treasures. Place your bid to make a difference.</p></div><button class="goldbtn" onclick="openModal()">＋ Add item</button></div>
+    <div class="filters"><input id="search" class="search" placeholder="⌕  Search auction items…" oninput="renderItems()"><select id="category" class="filter" onchange="renderItems()"><option value="all">All categories</option><option>Experiences</option><option>Art</option><option>Luxury</option><option>Dining</option></select></div>
+    <div class="items" id="items"></div>
+  </section>
+  <section class="activity" id="activity"><h2>Recent bid activity</h2><div class="activitylist" id="activitylist"></div></section>
+
+  <section class="activity" id="team" style="margin-top:24px">
+    <h2>Project team</h2>
+    <p class="sub" style="margin:4px 0 16px">CSE326 • BYOD Practical • Lovely Professional University</p>
+    <div class="teamgrid">
+      <div class="teamcard"><div class="teaminitial">KG</div><div><strong>K GEETHA CHARAN REDDY</strong><small>Registration No. 12615096</small></div></div>
+      <div class="teamcard"><div class="teaminitial">ER</div><div><strong>E RISHWANTH</strong><small>Registration No. 12614432</small></div></div>
+      <div class="teamcard"><div class="teaminitial">A</div><div><strong>ABHILASH</strong><small>Registration No. 12615697</small></div></div>
+    </div>
+    <div class="teamproject"><span>PROJECT</span><strong>Charity Gala Dinner &amp; Silent Auction Bidding Console</strong><small>Interactive frontend application • HTML, CSS &amp; JavaScript</small></div>
+  </section>
+</main>
+</div>
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><h2>Add auction item</h2><form id="itemform">
+<div class="formfield"><label>Item name</label><input id="newname" required placeholder="e.g. Weekend getaway"></div>
+<div class="formfield"><label>Short description</label><input id="newdesc" required placeholder="Describe this item"></div>
+<div class="formfield"><label>Category</label><select id="newcat"><option>Experiences</option><option>Art</option><option>Luxury</option><option>Dining</option></select></div>
+<div class="formfield"><label>Starting bid (₹)</label><input id="newprice" type="number" min="1" required placeholder="1000"></div>
+<div class="formfield"><label>Minimum increment (₹)</label><input id="newincrement" type="number" min="1" value="500" required></div>
+<div class="formfield"><label>Icon (emoji)</label><input id="newemoji" value="🎁" maxlength="4"></div>
+<div class="modalactions"><button type="button" class="ghostbtn" onclick="closeModal()">Cancel</button><button class="goldbtn" type="submit">Add item</button></div>
+</form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const seed=[
+{id:1,name:"Private Vineyard Experience",desc:"A sunset tasting tour for two at a beautiful local vineyard.",category:"Experiences",emoji:"🍷",currentBid:12500,increment:500,bidder:"Ananya",status:"Active"},
+{id:2,name:"Original Abstract Artwork",desc:"A one-of-a-kind canvas by an emerging artist.",category:"Art",emoji:"🎨",currentBid:8200,increment:500,bidder:"Rahul",status:"Active"},
+{id:3,name:"Luxury Spa Retreat",desc:"A rejuvenating full-day spa package for two.",category:"Luxury",emoji:"🧖",currentBid:15000,increment:1000,bidder:"Meera",status:"Active"},
+{id:4,name:"Chef's Table for Four",desc:"An intimate multi-course dining experience with a guest chef.",category:"Dining",emoji:"🍽️",currentBid:9500,increment:500,bidder:"Karan",status:"Active"},
+{id:5,name:"Weekend Lakeside Escape",desc:"Two nights in a charming lakeside cottage.",category:"Experiences",emoji:"🏡",currentBid:18000,increment:1000,bidder:"Priya",status:"Active"},
+{id:6,name:"Vintage Gold Watch",desc:"Classic timepiece generously donated for tonight's gala.",category:"Luxury",emoji:"⌚",currentBid:22000,increment:1000,bidder:"Arjun",status:"Active"}
+];
+let items=JSON.parse(localStorage.getItem("gh_items")||"null")||seed;
+let activities=JSON.parse(localStorage.getItem("gh_activity")||"null")||[
+{person:"Ananya",item:"Private Vineyard Experience",amount:12500,time:"Just now"},
+{person:"Rahul",item:"Original Abstract Artwork",amount:8200,time:"2 min ago"},
+{person:"Meera",item:"Luxury Spa Retreat",amount:15000,time:"5 min ago"}
+];
+let totalBids=Number(localStorage.getItem("gh_bids"))||24;
+function save(){localStorage.setItem("gh_items",JSON.stringify(items));localStorage.setItem("gh_activity",JSON.stringify(activities));localStorage.setItem("gh_bids",totalBids)}
+function money(n){return "₹"+Number(n).toLocaleString("en-IN")}
+function renderItems(){
+ const query=document.getElementById("search").value.toLowerCase(),cat=document.getElementById("category").value;
+ const list=items.filter(x=>(x.name.toLowerCase().includes(query)||x.desc.toLowerCase().includes(query))&&(cat==="all"||x.category===cat));
+ const container=document.getElementById("items");
+ container.innerHTML=list.length?list.map(x=>`<article class="item"><div class="itemvisual"><span class="badge">${x.status}</span>${x.emoji}</div><div class="itembody"><h3>${escapeHtml(x.name)}</h3><div class="itemdesc">${escapeHtml(x.desc)}</div><div class="price-row"><div><div class="price-label">Current bid</div><div class="price">${money(x.currentBid)}</div></div><div class="minbid">Next bid<br><b>${money(x.currentBid+x.increment)}</b></div></div><div class="bidrow"><input id="bid-${x.id}" type="number" min="${x.currentBid+x.increment}" placeholder="Enter bid (min ${x.currentBid+x.increment})"><button onclick="placeBid(${x.id})">Place bid</button></div></div></article>`).join(""):`<div class="empty">No auction items found. Try another search or category.</div>`;
+ document.getElementById("activeCount").textContent=items.filter(i=>i.status==="Active").length;
+ document.getElementById("bidCount").textContent=totalBids;
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function placeBid(id){const item=items.find(i=>i.id===id),input=document.getElementById("bid-"+id),amount=Number(input.value);const min=item.currentBid+item.increment;
+ if(!amount||amount<min){toast("Bid too low! Minimum valid bid is "+money(min));input.focus();return}
+ item.currentBid=amount;item.bidder="You";totalBids++;activities.unshift({person:"You",item:item.name,amount,time:"Just now"});activities=activities.slice(0,8);save();renderItems();renderActivity();toast("Bid placed! You're now the highest bidder on "+item.name);
+}
+function renderActivity(){document.getElementById("activitylist").innerHTML=activities.slice(0,6).map(a=>`<div class="activityrow"><div><b>${escapeHtml(a.person)}</b> bid on <b>${escapeHtml(a.item)}</b><br><span>${a.time}</span></div><strong style="color:var(--gold2)">${money(a.amount)}</strong></div>`).join("")}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",3000)}
+function openModal(){document.getElementById("modalback").style.display="flex"}function closeModal(){document.getElementById("modalback").style.display="none"}
+document.getElementById("itemform").addEventListener("submit",e=>{e.preventDefault();items.unshift({id:Date.now(),name:document.getElementById("newname").value,desc:document.getElementById("newdesc").value,category:document.getElementById("newcat").value,currentBid:Number(document.getElementById("newprice").value),increment:Number(document.getElementById("newincrement").value),emoji:document.getElementById("newemoji").value||"🎁",bidder:"",status:"Active"});save();renderItems();e.target.reset();document.getElementById("newincrement").value=500;closeModal();toast("New auction item added!")});
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");const sec=b.dataset.section;if(sec==="activity")document.getElementById("activity").scrollIntoView({behavior:"smooth"});else if(sec==="team")document.getElementById("team").scrollIntoView({behavior:"smooth"});else if(sec==="items"||sec==="dashboard")document.getElementById("auction").scrollIntoView({behavior:"smooth"});else if(sec==="winners")toast("Winner list is available after the auction closes.")}));
+renderItems();renderActivity();
+</script>
+</body>
+</html>
